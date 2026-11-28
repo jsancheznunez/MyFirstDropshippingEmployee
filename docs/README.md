@@ -48,6 +48,9 @@ _Research compiled November 2026. Not legal, tax or financial advice — see dis
 | 4. Shopify Listing Manager Agent | [agents/listing-manager-agent.md](agents/listing-manager-agent.md) |
 | 5. Order Monitoring Agent | [agents/order-monitoring-agent.md](agents/order-monitoring-agent.md) |
 
+### Advisory experts
+- [Expert Roster](expert-roster.md): 30 expert advisor roles (business, technical, operations, finance, legal, marketing, governance) with one-line job descriptions, plus a catalog of 33 shared skills showing which agents use each one.
+
 ### References
 - [Sources](sources.md) — all cited sources (S1–S53) with URLs and reliability notes.
 
