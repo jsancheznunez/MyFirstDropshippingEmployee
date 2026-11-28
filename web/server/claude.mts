@@ -1,5 +1,6 @@
 // Shared server code for the Netlify Functions. Runs only on Netlify, never in the browser.
 import Anthropic from "@anthropic-ai/sdk";
+import type {} from "@netlify/functions"; // declares the Netlify global (Netlify.env)
 import { timingSafeEqual } from "node:crypto";
 import team from "./generated/team.json" with { type: "json" };
 
@@ -20,16 +21,35 @@ const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 // browser gets a clean message instead of a cut connection.
 const DEADLINE_MS = 54_000;
 
-export const MAX_BODY_BYTES = 600_000;
-const MAX_MESSAGES = 60;
-const MAX_USER_CHARS = 20_000;
-
 export interface TeamAgent { name: string; first: string; title: string; model: string; system: string }
+export interface DemoLimits {
+  maxUserChars: number;
+  maxMessages: number;
+  maxTokens: { chat: number; brief: number; plan: number; summary: number };
+  effort: Effort;
+}
 export const TEAM = team as unknown as {
   generatedAt: string;
+  /** Present only in the public demo build (DEMO_MODE=true). */
+  demo: DemoLimits | null;
   orchestrator: { name: string; first: string; model: string; planSystem: string; summarySystem: string };
   agents: Record<string, TeamAgent>;
 };
+export const DEMO = TEAM.demo;
+
+export const MAX_BODY_BYTES = DEMO ? 120_000 : 600_000;
+const MAX_MESSAGES = DEMO?.maxMessages ?? 60;
+export const MAX_USER_CHARS = DEMO?.maxUserChars ?? 20_000;
+
+/** Answer length and effort per request type; the demo uses smaller, cheaper settings. */
+export function budget(kind: "chat" | "brief" | "plan" | "summary", full: { maxTokens: number; effort: Effort }) {
+  return DEMO ? { maxTokens: DEMO.maxTokens[kind], effort: DEMO.effort } : full;
+}
+
+/** Server-side refusal fallbacks (beta) for Opus 5.5 and Sonnet 5.5; Haiku 5.5 has none. */
+export function fallbackParams(tier: ModelTier) {
+  return tier === "haiku" ? {} : { betas: [FALLBACK_BETA], fallbacks: "default" as const };
+}
 
 export function tierOf(model: string): ModelTier {
   return model === "opus" || model === "haiku" ? model : "sonnet";
@@ -54,7 +74,11 @@ export function describeApiError(err: unknown): { status: number; message: strin
   if (err instanceof Anthropic.AuthenticationError) return { status: 500, message: "The Claude API rejected the API key. Check ANTHROPIC_API_KEY in Netlify and redeploy." };
   if (err instanceof Anthropic.PermissionDeniedError) return { status: 500, message: "The API key doesn't have access to this model." };
   if (err instanceof Anthropic.RateLimitError) return { status: 429, message: "The Claude API rate limit was reached. Wait a minute and try again." };
-  if (err instanceof Anthropic.BadRequestError) return { status: 400, message: `The Claude API rejected the request: ${err.message}` };
+  if (err instanceof Anthropic.BadRequestError) {
+    // In the public demo, don't show API details; the usual cause is the demo's spend limit.
+    if (DEMO) return { status: 503, message: "The demo can't answer right now. It may have reached its usage budget. Please try again later." };
+    return { status: 400, message: `The Claude API rejected the request: ${err.message}` };
+  }
   if (err instanceof Anthropic.APIError) return { status: 502, message: `The Claude API returned an error (${err.status ?? "network"}). Try again.` };
   console.error(err);
   return { status: 500, message: "Something went wrong on the server. Check the function logs in Netlify." };
@@ -135,7 +159,6 @@ interface StreamOptions {
  */
 export function streamClaude(opts: StreamOptions): Response {
   const anthropic = getClient();
-  const useFallbacks = opts.tier !== "haiku";
   const encoder = new TextEncoder();
 
   const body = new ReadableStream<Uint8Array>({
@@ -149,7 +172,7 @@ export function streamClaude(opts: StreamOptions): Response {
         system: [{ type: "text", text: opts.system, cache_control: { type: "ephemeral" } }],
         messages: opts.messages,
         output_config: { effort: opts.effort },
-        ...(useFallbacks ? { betas: [FALLBACK_BETA], fallbacks: "default" as const } : {}),
+        ...fallbackParams(opts.tier),
       });
       const timer = setTimeout(() => { timedOut = true; stream.abort(); }, DEADLINE_MS);
       try {

@@ -29,12 +29,13 @@ export function Markdown({ text }: { text: string }) {
   );
 }
 
-export function Composer({ placeholder, disabled, onSend, seed, onSeedUsed }: {
+export function Composer({ placeholder, disabled, onSend, seed, onSeedUsed, maxLength }: {
   placeholder: string;
   disabled: boolean;
   onSend: (text: string) => void;
   seed?: string;
   onSeedUsed?: () => void;
+  maxLength?: number;
 }) {
   const [value, setValue] = useState("");
   const ref = useRef<HTMLTextAreaElement>(null);
@@ -80,6 +81,7 @@ export function Composer({ placeholder, disabled, onSend, seed, onSeedUsed }: {
         placeholder={placeholder}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={onKeyDown}
+        maxLength={maxLength}
       />
       <button type="submit" className="send" disabled={disabled || !value.trim()}>{disabled ? "Working…" : "Send"}</button>
     </form>
@@ -101,6 +103,29 @@ export function PasswordDialog({ onSubmit, onCancel }: { onSubmit: (password: st
         </div>
       </form>
     </div>
+  );
+}
+
+export function DemoNoticeDialog({ notice, onAccept }: { notice: string; onAccept: () => void }) {
+  return (
+    <div className="overlay" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+      <div className="dialog">
+        <p className="eyebrow">Public demo</p>
+        <h2 id="demo-title">Before you start</h2>
+        <p>{notice}</p>
+        <div className="dialog-actions">
+          <button type="submit" onClick={onAccept} autoFocus>I understand</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function DemoBanner() {
+  return (
+    <p className="demo-banner" role="note">
+      <strong>Public demo.</strong> AI-generated general information, not professional advice. Don't share personal or confidential details.
+    </p>
   );
 }
 

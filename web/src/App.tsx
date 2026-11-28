@@ -6,7 +6,7 @@ import type { Agent, ChatMessage, ModelTier, PanelExpert, StreamEvent, TeamData,
 import { Sidebar, TEAM_ID } from "./components/Sidebar";
 import { ChatView } from "./components/ChatView";
 import { TeamView } from "./components/TeamView";
-import { PasswordDialog } from "./components/ui";
+import { DemoBanner, DemoNoticeDialog, PasswordDialog } from "./components/ui";
 
 const TEAM = data as unknown as TeamData;
 const ORCHESTRATOR = TEAM.agents.find((a) => !a.chattable);
@@ -14,6 +14,8 @@ const BY_NAME: Record<string, Agent> = Object.fromEntries(TEAM.agents.map((a) =>
 const CHATS_KEY = "experts.chats.v1";
 const ROUNDS_KEY = "experts.team.v1";
 const SELECTED_KEY = "experts.selected";
+const DEMO = TEAM.demo;
+const DEMO_ACK_KEY = "experts.demo-notice-accepted.v1";
 
 interface PlanResponse {
   framing: string;
@@ -46,6 +48,7 @@ export default function App() {
   const [busy, setBusy] = useState<Set<string>>(new Set());
   const [navOpen, setNavOpen] = useState(false);
   const [needPassword, setNeedPassword] = useState(false);
+  const [demoAccepted, setDemoAccepted] = useState(() => !DEMO || load<boolean>(DEMO_ACK_KEY, false));
   const retry = useRef<(() => void) | null>(null);
 
   // Persist only settled conversations; drop half-streamed placeholders.
@@ -72,7 +75,10 @@ export default function App() {
   // ---------- one expert ----------
   const sendChat = useCallback((agentName: string, text: string) => {
     const prior = (chats[agentName] ?? []).filter((m) => !m.pending);
-    const history = [...buildHistory(prior), { role: "user" as const, content: text }];
+    const full = [...buildHistory(prior), { role: "user" as const, content: text }];
+    // The demo caps history length: keep the most recent complete turns (an odd count, so it starts with a user message).
+    const keep = DEMO ? DEMO.maxMessages - (DEMO.maxMessages % 2 === 0 ? 1 : 0) : full.length;
+    const history = full.slice(-keep);
     const update = (fn: (m: ChatMessage) => ChatMessage) => setChats((prev) => {
       const list = [...(prev[agentName] ?? [])];
       list[list.length - 1] = fn(list[list.length - 1]);
@@ -160,7 +166,7 @@ export default function App() {
 
   return (
     <div className={`app${navOpen ? " nav-open" : ""}`}>
-      <Sidebar agents={TEAM.agents} domains={domains} selected={selected} onSelect={select} orchestrator={ORCHESTRATOR} busy={busy} />
+      <Sidebar agents={TEAM.agents} domains={domains} selected={selected} onSelect={select} orchestrator={ORCHESTRATOR} busy={busy} demo={!!DEMO} />
       <button type="button" className="scrim" aria-label="Close expert list" onClick={() => setNavOpen(false)} tabIndex={navOpen ? 0 : -1} />
       {selected === TEAM_ID || !agent ? (
         ORCHESTRATOR && (
@@ -172,6 +178,8 @@ export default function App() {
             onClear={() => setRounds([])}
             onMenu={() => setNavOpen(true)}
             agentsByName={BY_NAME}
+            demo={!!DEMO}
+            maxLength={DEMO?.maxUserChars}
           />
         )
       ) : (
@@ -183,7 +191,13 @@ export default function App() {
           onSend={(text) => sendChat(agent.name, text)}
           onClear={() => setChats((prev) => ({ ...prev, [agent.name]: [] }))}
           onMenu={() => setNavOpen(true)}
+          demo={!!DEMO}
+          maxLength={DEMO?.maxUserChars}
         />
+      )}
+      {DEMO && <DemoBanner />}
+      {DEMO && !demoAccepted && (
+        <DemoNoticeDialog notice={DEMO.notice} onAccept={() => { save(DEMO_ACK_KEY, true); setDemoAccepted(true); }} />
       )}
       {needPassword && (
         <PasswordDialog

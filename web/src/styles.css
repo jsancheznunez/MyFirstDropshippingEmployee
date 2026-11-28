@@ -179,3 +179,10 @@ button:disabled { opacity: 0.55; cursor: default; }
   .about dl { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
+
+/* ---------- public demo ---------- */
+.demo-tag { display: inline-block; margin-left: 0.5rem; padding: 0.15rem 0.4rem; border-radius: 4px; background: var(--notice-soft); color: var(--notice-ink); letter-spacing: 0.06em; }
+.demo-banner { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: calc(4.6rem + env(safe-area-inset-bottom)); max-width: 360px; margin: 0; padding: 0.55rem 0.75rem; border-radius: 10px; background: var(--notice-soft); color: var(--notice-ink); font-size: 0.8rem; line-height: 1.45; box-shadow: 0 4px 14px rgb(0 0 0 / 0.12); z-index: 4; pointer-events: none; }
+@media (max-width: 860px) {
+  .demo-banner { left: max(0.75rem, env(safe-area-inset-left)); right: max(0.75rem, env(safe-area-inset-right)); max-width: none; bottom: calc(4.4rem + env(safe-area-inset-bottom)); }
+}

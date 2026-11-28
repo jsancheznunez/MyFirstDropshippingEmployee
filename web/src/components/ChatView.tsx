@@ -2,23 +2,27 @@ import { useEffect, useRef, useState } from "react";
 import type { Agent, ChatMessage } from "../types";
 import { Avatar, Composer, Markdown, ModelPill, Notices } from "./ui";
 
-function suggestions(agent: Agent): string[] {
+const cap = (m: string) => m.charAt(0).toUpperCase() + m.slice(1);
+
+function suggestions(agent: Agent, demo: boolean): string[] {
   const f = agent.focus.map((x) => x.charAt(0).toLowerCase() + x.slice(1));
   const out = [
     f[0] && `What should I know about ${f[0]} before we launch?`,
     f[1] && `What are the biggest mistakes new stores make with ${f[1]}?`,
-    `What's the first thing you'd want to see in your knowledge folder?`,
+    demo ? `What do beginners usually get wrong in your area?` : `What's the first thing you'd want to see in your knowledge folder?`,
   ];
   return out.filter((s): s is string => Boolean(s));
 }
 
-export function ChatView({ agent, messages, busy, onSend, onClear, onMenu }: {
+export function ChatView({ agent, messages, busy, onSend, onClear, onMenu, demo, maxLength }: {
   agent: Agent;
   messages: ChatMessage[];
   busy: boolean;
   onSend: (text: string) => void;
   onClear: () => void;
   onMenu: () => void;
+  demo: boolean;
+  maxLength?: number;
 }) {
   const [seed, setSeed] = useState<string>();
   const endRef = useRef<HTMLDivElement>(null);
@@ -46,22 +50,25 @@ export function ChatView({ agent, messages, busy, onSend, onClear, onMenu }: {
             <dt>Working style</dt><dd>{agent.style}</dd>
             {agent.focus.length > 0 && <><dt>Advises on</dt><dd><ul>{agent.focus.map((f) => <li key={f}>{f}</li>)}</ul></dd></>}
             <dt>Skills ({agent.skills.length})</dt><dd>{agent.skills.join(" · ")}</dd>
+            {demo && <><dt>Model</dt><dd>Runs on Claude {cap(agent.model)} in this demo. The full version runs on Claude {cap(agent.fullModel)}.</dd></>}
             <dt>Knowledge folder</dt>
-            <dd>
+            <dd>{demo ? "Not loaded in the public demo. The demo uses general research only." : <>
               <code>knowledge/{agent.name}/</code>:{" "}
               {agent.knowledgeDocs.length
                 ? <>{agent.knowledgeDocs.length} document{agent.knowledgeDocs.length > 1 ? "s" : ""} loaded at build time ({agent.knowledgeDocs.map((d) => d.split("/").pop()).join(", ")})</>
                 : "no documents yet. Add files there and redeploy, and this expert will read them before every answer."}
-            </dd>
+            </>}</dd>
             {agent.docs.length > 0 && <><dt>Research docs loaded</dt><dd>{agent.docs.map((d) => d.replace("docs/", "")).join(" · ")}</dd></>}
           </dl>
         </details>
 
         {messages.length === 0 && (
           <div className="empty">
-            <p>Ask {agent.first} anything about their area. Every answer draws on their skills, knowledge folder and the research in <code>docs/</code>.</p>
+            <p>{demo
+              ? <>Ask {agent.first} anything about their area. Answers are general information from the team's research, not advice for your situation.</>
+              : <>Ask {agent.first} anything about their area. Every answer draws on their skills, knowledge folder and the research in <code>docs/</code>.</>}</p>
             <div className="suggestions">
-              {suggestions(agent).map((s) => <button type="button" key={s} className="suggestion" onClick={() => setSeed(s)}>{s}</button>)}
+              {suggestions(agent, demo).map((s) => <button type="button" key={s} className="suggestion" onClick={() => setSeed(s)}>{s}</button>)}
             </div>
           </div>
         )}
@@ -85,7 +92,7 @@ export function ChatView({ agent, messages, busy, onSend, onClear, onMenu }: {
         <div ref={endRef} />
       </div>
 
-      <Composer placeholder={`Message ${agent.first}…`} disabled={busy} onSend={onSend} seed={seed} onSeedUsed={() => setSeed(undefined)} />
+      <Composer placeholder={`Message ${agent.first}…`} disabled={busy} onSend={onSend} seed={seed} onSeedUsed={() => setSeed(undefined)} maxLength={maxLength} />
     </section>
   );
 }

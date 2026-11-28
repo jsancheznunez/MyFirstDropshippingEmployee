@@ -1,0 +1,27 @@
+{
+  "_about": "Settings for the public demo build (DEMO_MODE=true). Edit and redeploy the demo site to change them. Knowledge folders are never included in the demo.",
+  "publicDocs": [
+    "docs/01-market-research.md",
+    "docs/02-product-opportunities.md",
+    "docs/03-us-suppliers.md",
+    "docs/04-competitor-analysis.md",
+    "docs/05-shopify-platform-and-integrations.md",
+    "docs/06-claude-ai-and-mcp-automation.md",
+    "docs/09-legal-and-compliance.md",
+    "docs/10-marketing-strategy.md",
+    "docs/11-order-fulfillment-and-operations.md",
+    "docs/sources.md"
+  ],
+  "excludeSkills": [],
+  "models": {
+    "experts": "haiku",
+    "orchestrator": "sonnet"
+  },
+  "limits": {
+    "maxUserChars": 2000,
+    "maxMessages": 12,
+    "maxTokens": { "chat": 1500, "brief": 900, "plan": 1500, "summary": 1800 },
+    "effort": "low"
+  },
+  "notice": "This is a public demo of an AI advisory team for online stores. Answers are AI-generated general information for learning, not legal, tax, financial or other professional advice, and may be outdated or wrong. Check anything important with a qualified professional. Your messages are sent to Anthropic's Claude API to generate answers. This site doesn't store your conversations; they stay in your browser. Don't enter personal or confidential information."
+}

@@ -19,5 +19,5 @@ The repo includes 32 Claude Code project subagents (30 experts, an orchestrator 
 
 ## Web app
 
-`web/` is a React app for chatting with the experts in a browser. It has a sidebar with every agent, a chat window, and an "Ask the whole team" mode that runs through the orchestrator. Claude API calls run in Netlify Functions, so the API key never reaches the browser. Deploy steps are in **[web/README.md](web/README.md)**. `netlify.toml` at the repository root configures the Netlify build.
+`web/` is a React app for chatting with the experts in a browser. It has a sidebar with every agent, a chat window, and an "Ask the whole team" mode that runs through the orchestrator. Claude API calls run in Netlify Functions, so the API key never reaches the browser. A separate **public demo version** (general research only, cheaper models, rate limits, disclaimer) can be deployed from the same code with `DEMO_MODE=true`. Deploy steps for both are in **[web/README.md](web/README.md)**. `netlify.toml` at the repository root configures the Netlify build.
 

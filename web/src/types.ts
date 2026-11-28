@@ -7,6 +7,8 @@ export interface Agent {
   title: string;
   domain: string;
   model: ModelTier;
+  /** The model this agent uses in the full (private) version. */
+  fullModel: ModelTier;
   job: string;
   voice: string;
   style: string;
@@ -17,10 +19,18 @@ export interface Agent {
   chattable: boolean;
 }
 
+export interface DemoInfo {
+  notice: string;
+  maxUserChars: number;
+  maxMessages: number;
+}
+
 export interface TeamData {
   generatedAt: string;
   domains: string[];
   agents: Agent[];
+  /** Present only in the public demo build. */
+  demo: DemoInfo | null;
 }
 
 export interface ChatMessage {

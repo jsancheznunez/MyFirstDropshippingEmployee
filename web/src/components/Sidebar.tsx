@@ -4,13 +4,14 @@ import { Avatar, ModelPill } from "./ui";
 
 export const TEAM_ID = "team";
 
-export function Sidebar({ agents, domains, selected, onSelect, orchestrator, busy }: {
+export function Sidebar({ agents, domains, selected, onSelect, orchestrator, busy, demo }: {
   agents: Agent[];
   domains: string[];
   selected: string;
   onSelect: (id: string) => void;
   orchestrator?: Agent;
   busy: Set<string>;
+  demo: boolean;
 }) {
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
@@ -21,7 +22,7 @@ export function Sidebar({ agents, domains, selected, onSelect, orchestrator, bus
   return (
     <nav className="sidebar" aria-label="Experts">
       <div className="sidebar-head">
-        <p className="eyebrow">MyFirstDropshippingEmployee</p>
+        <p className="eyebrow">MyFirstDropshippingEmployee{demo && <span className="demo-tag">Public demo</span>}</p>
         <h1>Talk to your experts</h1>
       </div>
 

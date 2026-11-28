@@ -28,6 +28,8 @@ async function failure(res: Response): Promise<Error> {
     if (data.error) message = data.error;
   } catch {
     if (res.status === 404) message = "The API isn't available. Run the app with `netlify dev`, or deploy it to Netlify.";
+    // Netlify's per-visitor rate limit answers before the function runs, without a JSON body.
+    if (res.status === 429) message = "You're sending messages too quickly. Wait a couple of minutes and try again.";
   }
   return new Error(message);
 }

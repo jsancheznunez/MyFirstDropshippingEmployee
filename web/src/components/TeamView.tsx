@@ -9,6 +9,13 @@ const EXAMPLES = [
   "Are we ready to launch our first 10 products next month? What's missing?",
 ];
 
+const DEMO_EXAMPLES = [
+  "I'm thinking of selling a silicone sink organizer that costs me $8.20 plus $4.80 shipping. How should I price it, and what should the product page avoid claiming?",
+  "What should a beginner check before choosing a U.S.-based dropshipping supplier?",
+  "My first Facebook ad test got 3,100 clicks but only 2 sales. What could be wrong?",
+  "What are the main legal rules a new U.S. online store should know about?",
+];
+
 const PHASE_LABEL: Record<TeamRound["phase"], string> = {
   planning: "is choosing the panel…",
   briefing: "is collecting the experts' briefs…",
@@ -17,7 +24,7 @@ const PHASE_LABEL: Record<TeamRound["phase"], string> = {
   error: "",
 };
 
-export function TeamView({ orchestrator, rounds, busy, onAsk, onClear, onMenu, agentsByName }: {
+export function TeamView({ orchestrator, rounds, busy, onAsk, onClear, onMenu, agentsByName, demo, maxLength }: {
   orchestrator: Agent;
   rounds: TeamRound[];
   busy: boolean;
@@ -25,6 +32,8 @@ export function TeamView({ orchestrator, rounds, busy, onAsk, onClear, onMenu, a
   onClear: () => void;
   onMenu: () => void;
   agentsByName: Record<string, Agent>;
+  demo: boolean;
+  maxLength?: number;
 }) {
   const [seed, setSeed] = useState<string>();
   const endRef = useRef<HTMLDivElement>(null);
@@ -50,7 +59,7 @@ export function TeamView({ orchestrator, rounds, busy, onAsk, onClear, onMenu, a
           <div className="empty">
             <p>Use the team for questions that cross several areas: products, suppliers, pricing, legal, marketing, operations. Try one of these:</p>
             <div className="suggestions">
-              {EXAMPLES.map((s) => <button type="button" key={s} className="suggestion" onClick={() => setSeed(s)}>{s}</button>)}
+              {(demo ? DEMO_EXAMPLES : EXAMPLES).map((s) => <button type="button" key={s} className="suggestion" onClick={() => setSeed(s)}>{s}</button>)}
             </div>
           </div>
         )}
@@ -100,7 +109,7 @@ export function TeamView({ orchestrator, rounds, busy, onAsk, onClear, onMenu, a
         <div ref={endRef} />
       </div>
 
-      <Composer placeholder="Ask the whole team…" disabled={busy} onSend={onAsk} seed={seed} onSeedUsed={() => setSeed(undefined)} />
+      <Composer placeholder="Ask the whole team…" disabled={busy} onSend={onAsk} seed={seed} onSeedUsed={() => setSeed(undefined)} maxLength={maxLength} />
     </section>
   );
 }

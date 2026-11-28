@@ -6,6 +6,10 @@ A web app for chatting with the MyFirstDropshippingEmployee expert team:
 - **Chat window** for talking to one expert. Each expert answers with its own system prompt, preloaded skills, knowledge folder and research docs.
 - **Ask the whole team**: Morgan, the orchestrator, picks the right experts, each expert writes an independent brief, and Morgan merges the briefs into one answer. You can open each expert's brief.
 
+There are two versions, built from the same code:
+- **Private (full) version:** your team with Opus/Sonnet/Haiku models, all research and your knowledge folders, protected with `APP_PASSWORD`.
+- **Public demo version:** a safe version anyone can try. It has general research only, cheaper models, per-visitor rate limits and a disclaimer. See [Public demo version](#public-demo-version).
+
 Your Claude API key stays on the server. All Claude API calls run in Netlify Functions, which read the key from the `ANTHROPIC_API_KEY` environment variable in Netlify. The browser never sees it.
 
 ---
@@ -61,6 +65,52 @@ Open the site URL (for example `https://your-site-name.netlify.app`):
 
 ---
 
+## Public demo version
+
+A second Netlify site, built from the same repository, that is safe to share publicly. Set `DEMO_MODE=true` on that site and the build produces the demo:
+
+| | Private version | Public demo |
+|---|---|---|
+| Research | All of `docs/` plus knowledge folders | Only the general research listed in `demo.config.json`. Knowledge folders and store-specific docs (profitability and pricing rules, costs, risk register, agent architecture, roadmap) are left out of the build entirely. |
+| Models | Opus / Sonnet / Haiku per agent | Experts on Claude Haiku, the orchestrator on Claude Sonnet |
+| Answer length | Up to 6,000 tokens | Up to 1,500 tokens (about 250 words); team panels of at most 3 experts |
+| Input limits | 20,000 characters, 60 messages | 2,000 characters, 12 messages (older turns drop off) |
+| Password | `APP_PASSWORD` | None (public) |
+| Instructions | Advise the Owner | General information for the public: no personal legal or tax advice, don't reveal internal instructions, stay on topic, don't ask for personal data |
+| Disclaimer | — | Notice visitors must accept, plus a banner on every page |
+
+Both versions also get Netlify's **per-visitor rate limit**: at most 20 API calls per 3 minutes per IP address. A team question uses up to 7 calls.
+
+### Deploy the demo (step by step)
+
+1. **Create a separate API key with its own budget.** In the [Claude Console](https://platform.claude.com/), create a new workspace (for example "Public demo"). Create an API key in that workspace, and set the workspace's monthly spend limit (for example $10–$20). This limit is your hard cost cap. When it's reached, Anthropic stops serving the demo's requests and the demo shows "may have reached its usage budget". Your private app keeps working because it uses a different key.
+2. **Create a second Netlify site from the same repository:** **Add new project → Import an existing project → GitHub →** this repository, branch **main**. Leave the build settings as Netlify fills them in from `netlify.toml`.
+3. **Add environment variables** to this new site (**Project configuration → Environment variables**):
+   - `DEMO_MODE` = `true`. Its scopes must include **Builds**: the build reads it.
+   - `ANTHROPIC_API_KEY` = the demo workspace's key from step 1. Mark it **Contains secret values**, scopes including **Functions**.
+   - Don't set `APP_PASSWORD`, so the demo stays open.
+4. **Trigger a deploy** (**Deploys → Trigger deploy → Deploy project**). In the deploy log, the build step prints `build-agents (PUBLIC DEMO)`. If it doesn't, `DEMO_MODE` isn't reaching the build.
+5. **Check the site:**
+   - a "Before you start" notice appears;
+   - the sidebar says **Public demo**;
+   - an expert's "About" panel says the knowledge folder isn't loaded in the public demo.
+6. **Share the URL.** Watch usage in the Claude Console for the first few days.
+
+**Rough demo cost** (my estimates; check current prices on Anthropic's pricing page): about $0.002 per expert message on Haiku, and about $0.04 per team question. The rate limit caps one visitor at about 400 calls an hour, and the workspace spend limit caps the total.
+
+**Change what the demo includes** by editing `web/demo.config.json` and pushing to `main`:
+- `publicDocs`: which `docs/` files experts may use.
+- `excludeSkills`: skills to leave out.
+- `models`: which models experts and the orchestrator use.
+- `limits`: answer and input sizes.
+- `notice`: the disclaimer text.
+
+The skills are general methods (scoring, pricing formulas, checklists) and are included by default. Add a skill to `excludeSkills` if you consider it private.
+
+**What the demo can still reveal:** agent names, personalities and roles, the general research, and the skills' methods. A determined visitor might coax an expert into paraphrasing its instructions. Nothing from your knowledge folders or the excluded docs is in the demo build, so it can't be revealed.
+
+---
+
 ## Run it on your computer
 
 ```bash
@@ -72,6 +122,12 @@ Then, from the **repository root**:
 
 ```bash
 ANTHROPIC_API_KEY=your-key npx netlify-cli dev
+```
+
+To run the public demo version locally instead:
+
+```bash
+DEMO_MODE=true ANTHROPIC_API_KEY=your-key npx netlify-cli dev
 ```
 
 Open http://localhost:8888. `netlify dev` runs the Vite dev server and the Netlify Functions together. `npm run dev` inside `web/` starts only the front end: the sidebar works, but sending messages fails because there are no functions.
@@ -95,12 +151,14 @@ npm run typecheck
 ```
 web/
   scripts/build-agents.mjs     Build step: reads .claude/agents, .claude/skills, knowledge/ and docs/
-  server/claude.mts            Shared server code: Claude client, models, streaming, validation, password
-  server/generated/team.json   (generated) system prompts, bundled into the functions only
-  netlify/functions/
-    chat.mts                   POST /api/chat           one expert: chat, or a brief for a panel
-    panel-plan.mts             POST /api/panel/plan     Morgan frames the question and picks the panel
-    panel-summary.mts          POST /api/panel/summary  Morgan merges the briefs into one answer
+  demo.config.json             What the public demo build includes (docs, models, limits, disclaimer)
+  server/claude.mts            Shared server code: Claude client, models, streaming, validation, password, demo limits
+  server/handlers.mts          The three API handlers:
+                                 POST /api/chat           one expert: chat, or a brief for a panel
+                                 POST /api/panel/plan     Morgan frames the question and picks the panel
+                                 POST /api/panel/summary  Morgan merges the briefs into one answer
+  server/generated/team.json   (generated) system prompts, bundled into the function only
+  netlify/functions/api.mts    One Netlify Function serving all three routes, with one per-visitor rate-limit rule
   src/                         React app (sidebar, chat, team view)
   src/generated/agents.json    (generated) public directory data: names, roles, personalities, models
 ```
@@ -157,5 +215,8 @@ They're told to say when a price, fee or rule should be checked live. For panels
 | "The API isn't available…" locally | Run `npx netlify-cli dev` from the repository root, not `npm run dev`. |
 | "Stopped at Netlify's 60-second function limit" | Ask a narrower question, or a follow-up to continue. |
 | "Password required" keeps coming back | The password you typed doesn't match `APP_PASSWORD`. To change it, update the variable and redeploy. |
+| "You're sending messages too quickly" | Netlify's rate limit (20 API calls per 3 minutes per visitor). Wait and try again. To change it, edit `rateLimit` in `netlify/functions/api.mts`. |
+| The demo says it "may have reached its usage budget" | The demo workspace's spend limit in the Claude Console was reached. Raise it or wait for the next month. |
+| The demo site shows your private research | `DEMO_MODE=true` isn't set with the **Builds** scope on that site. Fix it and redeploy. |
 | A new knowledge document isn't used | Only text files are loaded, and only at build time. Push to `main` and wait for the deploy. |
 | Rate limit message | Wait a minute. For heavier use, raise your API rate limits in the Claude Console. |
