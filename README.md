@@ -12,3 +12,7 @@ All research and design documents are in [`docs/`](docs/README.md):
 - Agent team architecture, workflows and approval checkpoints, per-agent specs, and the roadmap
 
 Start at **[docs/README.md](docs/README.md)**.
+
+## Expert advisory team
+
+The repo includes 32 Claude Code project subagents (30 experts, an orchestrator and a meta agent) and 35 shared skills under `.claude/`. Ask `@expert-panel-orchestrator` any question to get one combined answer from the right experts. See **[CLAUDE.md](CLAUDE.md)** for details.

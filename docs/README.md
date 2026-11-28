@@ -49,7 +49,8 @@ _Research compiled November 2026. Not legal, tax or financial advice — see dis
 | 5. Order Monitoring Agent | [agents/order-monitoring-agent.md](agents/order-monitoring-agent.md) |
 
 ### Advisory experts
-- [Expert Roster](expert-roster.md): 30 expert advisor roles (business, technical, operations, finance, legal, marketing, governance) with one-line job descriptions, plus a catalog of 33 shared skills showing which agents use each one.
+- [Expert Roster](expert-roster.md): 30 expert advisor roles (business, technical, operations, finance, legal, marketing, governance) plus 2 coordinating agents, with one-line job descriptions and a catalog of 35 shared skills showing which agents use each one.
+- The roster is built as Claude Code project subagents in `.claude/agents/` and skills in `.claude/skills/`. See [CLAUDE.md](../CLAUDE.md) for how to ask the expert panel.
 
 ### References
 - [Sources](sources.md) — all cited sources (S1–S53) with URLs and reliability notes.
