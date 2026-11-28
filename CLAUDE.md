@@ -53,6 +53,8 @@ The skill catalog (35 skills, with which agents use each) is in `docs/expert-ros
 
 ## How to use it
 
+Full guide with example prompts: `docs/how-to-talk-to-your-experts.md`.
+
 - **Ask the panel (recommended):** `@expert-panel-orchestrator Should we add a pet-grooming category for Q1?` or just say "ask the expert panel …".
 - **Run a whole session as the orchestrator:** `claude --agent expert-panel-orchestrator`
 - **Ask one expert directly:** `@pricing-strategist What price should a $12-cost item with $5 shipping sell at?`
