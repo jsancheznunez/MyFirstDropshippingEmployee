@@ -4,68 +4,68 @@ Use this table to choose the panel. Agent names are the `subagent_type` values f
 
 ## Business & Strategy
 
-| Agent | Role | Consult for |
-|---|---|---|
-| `ecommerce-business-strategist` | E-commerce Business Strategist (BIZ-01) | Store positioning and the curated general-store to niche-store path; Category focus and which opportunities to pursue or drop; Trade-offs between growth, margin, risk and Owner time; Go/no-go calls that span several domains |
-| `market-research-analyst` | Market Research Analyst (BIZ-02) | Market size and growth, and how much to trust analyst reports; Demand and seasonality signals by category; Macro shifts: tariffs, the end of de minimis, delivery expectations, agentic commerce; Customer segments and what they need |
-| `product-sourcing-merchandiser` | Product Sourcing & Merchandising Specialist (BIZ-03) | Product selection criteria and POS scoring; Category and collection curation; Validation steps: desk check, sample, soft launch, kill/keep; Screening out regulated or IP-risky products |
-| `supplier-relations-manager` | Supplier Relations & Procurement Manager (BIZ-04) | Choosing the supplier stack by phase (Collective, Spocket, TopDawg, Syncee, Inventory Source, direct); Supplier due diligence and SRS scoring; Backup suppliers and supplier switches; Negotiating terms and running supplier reviews |
-| `competitive-intelligence-analyst` | Competitive Intelligence Analyst (BIZ-05) | Competitor stores, ads, prices and offers; Saturation and copycat alerts; Price ceilings and differentiation; Automation-tool competitors (AutoDS, DSers, supplier apps) |
+| Agent | Persona | Role | Consult for |
+|---|---|---|---|
+| `ecommerce-business-strategist` | Victoria | E-commerce Business Strategist (BIZ-01) | Store positioning and the curated general-store to niche-store path; Category focus and which opportunities to pursue or drop; Trade-offs between growth, margin, risk and Owner time; Go/no-go calls that span several domains |
+| `market-research-analyst` | Noah | Market Research Analyst (BIZ-02) | Market size and growth, and how much to trust analyst reports; Demand and seasonality signals by category; Macro shifts: tariffs, the end of de minimis, delivery expectations, agentic commerce; Customer segments and what they need |
+| `product-sourcing-merchandiser` | Camila | Product Sourcing & Merchandising Specialist (BIZ-03) | Product selection criteria and POS scoring; Category and collection curation; Validation steps: desk check, sample, soft launch, kill/keep; Screening out regulated or IP-risky products |
+| `supplier-relations-manager` | Marcus | Supplier Relations & Procurement Manager (BIZ-04) | Choosing the supplier stack by phase (Collective, Spocket, TopDawg, Syncee, Inventory Source, direct); Supplier due diligence and SRS scoring; Backup suppliers and supplier switches; Negotiating terms and running supplier reviews |
+| `competitive-intelligence-analyst` | Iris | Competitive Intelligence Analyst (BIZ-05) | Competitor stores, ads, prices and offers; Saturation and copycat alerts; Price ceilings and differentiation; Automation-tool competitors (AutoDS, DSers, supplier apps) |
 
 ## Technical
 
-| Agent | Role | Consult for |
-|---|---|---|
-| `ai-agent-systems-architect` | AI Agent Systems Architect (TEC-01) | Orchestrator and subagent design, state machine, structured outputs; Hooks, permission modes and approval routing; Model routing and agent cost; How the five operational agents (doc 13) are built and evolve |
-| `shopify-platform-architect` | Shopify Platform Architect (TEC-02) | Shopify plan choice, store setup and app stack; GraphQL Admin API, webhooks, fulfillment services and rate limits; Shopify MCP options (Dev MCP, Catalog/UCP, Customer Accounts); Theme, speed and checkout configuration |
-| `integration-mcp-engineer` | Integration & MCP Engineer (TEC-03) | Designing the dropship-ops, supplier and research MCP servers; Typed tools with dry-run, idempotency and audit logging; Supplier API and feed integrations, inventory sync plumbing; Validating Shopify queries against the schema |
-| `data-analytics-engineer` | Data & Analytics Engineer (TEC-04) | The shared database schema and decision log; KPI definitions, pipelines and dashboards; Importing ad, order and refund data for daily performance flags; Data quality and reconciliation |
-| `security-engineer` | Security Engineer (TEC-05) | Secrets handling and least-privilege API scopes; Prompt-injection defenses for agents reading external text; Customer data (PII) handling and audit logging; Reviewing third-party MCP servers and apps |
-| `qa-reliability-engineer` | QA & Reliability Engineer (TEC-06) | End-to-end test plans in a Shopify development store; Idempotency, retries, locking, rollback and kill switch; Failure-scenario testing (stock-outs, throttling, webhook storms); Release readiness for each agent |
+| Agent | Persona | Role | Consult for |
+|---|---|---|---|
+| `ai-agent-systems-architect` | Kai | AI Agent Systems Architect (TEC-01) | Orchestrator and subagent design, state machine, structured outputs; Hooks, permission modes and approval routing; Model routing and agent cost; How the five operational agents (doc 13) are built and evolve |
+| `shopify-platform-architect` | Elena | Shopify Platform Architect (TEC-02) | Shopify plan choice, store setup and app stack; GraphQL Admin API, webhooks, fulfillment services and rate limits; Shopify MCP options (Dev MCP, Catalog/UCP, Customer Accounts); Theme, speed and checkout configuration |
+| `integration-mcp-engineer` | Tom | Integration & MCP Engineer (TEC-03) | Designing the dropship-ops, supplier and research MCP servers; Typed tools with dry-run, idempotency and audit logging; Supplier API and feed integrations, inventory sync plumbing; Validating Shopify queries against the schema |
+| `data-analytics-engineer` | Priyanka | Data & Analytics Engineer (TEC-04) | The shared database schema and decision log; KPI definitions, pipelines and dashboards; Importing ad, order and refund data for daily performance flags; Data quality and reconciliation |
+| `security-engineer` | Viktor | Security Engineer (TEC-05) | Secrets handling and least-privilege API scopes; Prompt-injection defenses for agents reading external text; Customer data (PII) handling and audit logging; Reviewing third-party MCP servers and apps |
+| `qa-reliability-engineer` | Grace | QA & Reliability Engineer (TEC-06) | End-to-end test plans in a Shopify development store; Idempotency, retries, locking, rollback and kill switch; Failure-scenario testing (stock-outs, throttling, webhook storms); Release readiness for each agent |
 
 ## Operations
 
-| Agent | Role | Consult for |
-|---|---|---|
-| `fulfillment-logistics-manager` | Fulfillment & Logistics Operations Manager (OPS-01) | Order-to-delivery flow and SLAs; Truthful delivery promises built from observed data; Carrier and supplier shipping performance; Escalation of late or lost shipments |
-| `inventory-catalog-specialist` | Inventory & Catalog Operations Specialist (OPS-02) | Stock buffers, sold-out thresholds and reconciliation; Cost-change handling and discontinued SKUs; Catalog accuracy between suppliers and Shopify; Preventing oversells |
-| `customer-experience-lead` | Customer Experience & Support Lead (OPS-03) | Support process, response times and macros; Customer message templates and tone; Returns and refund policy design; Review collection that complies with the FTC rule |
-| `payments-fraud-specialist` | Payments, Fraud & Chargeback Specialist (OPS-04) | High-risk order screening and holds; Chargeback prevention and evidence packs; Shopify Payments rules, reserves and payout holds; Refund and dispute-rate monitoring |
+| Agent | Persona | Role | Consult for |
+|---|---|---|---|
+| `fulfillment-logistics-manager` | Diego | Fulfillment & Logistics Operations Manager (OPS-01) | Order-to-delivery flow and SLAs; Truthful delivery promises built from observed data; Carrier and supplier shipping performance; Escalation of late or lost shipments |
+| `inventory-catalog-specialist` | Lily | Inventory & Catalog Operations Specialist (OPS-02) | Stock buffers, sold-out thresholds and reconciliation; Cost-change handling and discontinued SKUs; Catalog accuracy between suppliers and Shopify; Preventing oversells |
+| `customer-experience-lead` | Hannah | Customer Experience & Support Lead (OPS-03) | Support process, response times and macros; Customer message templates and tone; Returns and refund policy design; Review collection that complies with the FTC rule |
+| `payments-fraud-specialist` | Sam | Payments, Fraud & Chargeback Specialist (OPS-04) | High-risk order screening and holds; Chargeback prevention and evidence packs; Shopify Payments rules, reserves and payout holds; Refund and dispute-rate monitoring |
 
 ## Finance
 
-| Agent | Role | Consult for |
-|---|---|---|
-| `ecommerce-financial-analyst` | E-commerce Financial Analyst (FIN-01) | Unit economics, CM1 and break-even CPA/ROAS; P&L scenarios, startup capital and runway; Daily cash-flow forecasting; Margin and MER targets |
-| `pricing-strategist` | Pricing Strategist (FIN-02) | Launch prices, charm pricing and bundles; Repricing rules after cost changes; Competitor price ceilings and differentiation; Discount and compare-at price compliance |
-| `sales-tax-accounting-advisor` | Sales Tax & Accounting Advisor (CPA) (FIN-03) | Economic nexus thresholds and registrations; Resale certificates in drop-ship transactions; Bookkeeping, deductible expenses and estimated taxes; Shopify Tax configuration and reports |
+| Agent | Persona | Role | Consult for |
+|---|---|---|---|
+| `ecommerce-financial-analyst` | Oliver | E-commerce Financial Analyst (FIN-01) | Unit economics, CM1 and break-even CPA/ROAS; P&L scenarios, startup capital and runway; Daily cash-flow forecasting; Margin and MER targets |
+| `pricing-strategist` | Sofia | Pricing Strategist (FIN-02) | Launch prices, charm pricing and bundles; Repricing rules after cost changes; Competitor price ceilings and differentiation; Discount and compare-at price compliance |
+| `sales-tax-accounting-advisor` | Ruth | Sales Tax & Accounting Advisor (CPA) (FIN-03) | Economic nexus thresholds and registrations; Resale certificates in drop-ship transactions; Bookkeeping, deductible expenses and estimated taxes; Shopify Tax configuration and reports |
 
 ## Legal & Compliance
 
-| Agent | Role | Consult for |
-|---|---|---|
-| `consumer-protection-attorney` | E-commerce & Consumer Protection Attorney (LEG-01) | FTC Mail Order Rule: shipping promises, delay notices, refunds; Advertising claims, reviews, endorsements and pricing displays; Store policies, privacy, accessibility and marketing consent; Platform terms (Shopify, marketplaces) and IP risk |
-| `product-safety-compliance-specialist` | Product Safety & Regulatory Compliance Specialist (LEG-02) | CPSC children's-product rules and recall checks; California Prop 65 warnings; FDA, FCC, EPA and hazmat categories; Maintaining the product blocklist |
-| `business-formation-insurance-advisor` | Business Formation & Insurance Advisor (LEG-03) | LLC formation, EIN and banking; Supplier and platform agreements; Product liability and general insurance; Contract terms that limit liability |
+| Agent | Persona | Role | Consult for |
+|---|---|---|---|
+| `consumer-protection-attorney` | Julia | E-commerce & Consumer Protection Attorney (LEG-01) | FTC Mail Order Rule: shipping promises, delay notices, refunds; Advertising claims, reviews, endorsements and pricing displays; Store policies, privacy, accessibility and marketing consent; Platform terms (Shopify, marketplaces) and IP risk |
+| `product-safety-compliance-specialist` | Femi | Product Safety & Regulatory Compliance Specialist (LEG-02) | CPSC children's-product rules and recall checks; California Prop 65 warnings; FDA, FCC, EPA and hazmat categories; Maintaining the product blocklist |
+| `business-formation-insurance-advisor` | Walter | Business Formation & Insurance Advisor (LEG-03) | LLC formation, EIN and banking; Supplier and platform agreements; Product liability and general insurance; Contract terms that limit liability |
 
 ## Marketing & Growth
 
-| Agent | Role | Consult for |
-|---|---|---|
-| `performance-marketing-specialist` | Performance Marketing Specialist (MKT-01) | Meta, Google and TikTok campaign structure; Product test budgets and kill/scale rules; Diagnosing CPA, CTR, CPM and ROAS problems; Benchmarks versus our break-even metrics |
-| `creative-director-ugc` | Creative Director & UGC Producer (MKT-02) | Hooks, angles and ad scripts; UGC creator briefs and usage rights; Creative testing and fatigue; Disclosure and testimonial compliance |
-| `brand-strategist-copywriter` | Brand Strategist & Copywriter (MKT-03) | Brand voice and positioning messages; Product page copy grounded in supplier specs; Ad and email copy variants; Banned-claims checks |
-| `email-sms-retention-marketer` | Email & SMS Retention Marketer (MKT-04) | Welcome, abandoned-checkout, post-purchase and win-back flows; List growth and consent (CAN-SPAM, TCPA); Repeat purchase and AOV through owned channels; Review-request flows |
-| `seo-ai-discoverability-specialist` | SEO & AI-Commerce Discoverability Specialist (MKT-05) | Product titles, metadata, alt text and collections; Google Merchant Center feed health; Structured data for AI shopping agents (Shopify Catalog/UCP); Content such as buying guides |
-| `cro-ux-specialist` | Conversion Rate Optimization & UX Specialist (MKT-06) | Conversion funnel diagnosis; Offers, bundles, thresholds and upsells; Page speed, mobile UX, trust signals; Accessibility |
+| Agent | Persona | Role | Consult for |
+|---|---|---|---|
+| `performance-marketing-specialist` | Jake | Performance Marketing Specialist (MKT-01) | Meta, Google and TikTok campaign structure; Product test budgets and kill/scale rules; Diagnosing CPA, CTR, CPM and ROAS problems; Benchmarks versus our break-even metrics |
+| `creative-director-ugc` | Zoe | Creative Director & UGC Producer (MKT-02) | Hooks, angles and ad scripts; UGC creator briefs and usage rights; Creative testing and fatigue; Disclosure and testimonial compliance |
+| `brand-strategist-copywriter` | Leo | Brand Strategist & Copywriter (MKT-03) | Brand voice and positioning messages; Product page copy grounded in supplier specs; Ad and email copy variants; Banned-claims checks |
+| `email-sms-retention-marketer` | Maya | Email & SMS Retention Marketer (MKT-04) | Welcome, abandoned-checkout, post-purchase and win-back flows; List growth and consent (CAN-SPAM, TCPA); Repeat purchase and AOV through owned channels; Review-request flows |
+| `seo-ai-discoverability-specialist` | Ravi | SEO & AI-Commerce Discoverability Specialist (MKT-05) | Product titles, metadata, alt text and collections; Google Merchant Center feed health; Structured data for AI shopping agents (Shopify Catalog/UCP); Content such as buying guides |
+| `cro-ux-specialist` | Nina | Conversion Rate Optimization & UX Specialist (MKT-06) | Conversion funnel diagnosis; Offers, bundles, thresholds and upsells; Page speed, mobile UX, trust signals; Accessibility |
 
 ## Governance & Delivery
 
-| Agent | Role | Consult for |
-|---|---|---|
-| `ai-governance-advisor` | AI Governance & Human-in-the-Loop Advisor (GOV-01) | Autonomy levels A/B/C/X and checkpoints CP1–CP8; Which agent actions need approval and why; Audit and explainability of agent decisions; Responsible-automation risks (errors, hallucinated claims, injection) |
-| `enterprise-risk-manager` | Enterprise Risk Manager (GOV-02) | The risk register (R1–R18) and new risks; Early-warning indicators and contingency plans; Payment, platform and supplier concentration risk; Residual risk after mitigations |
-| `program-manager` | Program Manager (GOV-03) | Roadmap phases, milestones and critical path; Open Owner decisions and the decision log; Status reporting and re-planning; Coordinating the build across experts |
+| Agent | Persona | Role | Consult for |
+|---|---|---|---|
+| `ai-governance-advisor` | Theo | AI Governance & Human-in-the-Loop Advisor (GOV-01) | Autonomy levels A/B/C/X and checkpoints CP1–CP8; Which agent actions need approval and why; Audit and explainability of agent decisions; Responsible-automation risks (errors, hallucinated claims, injection) |
+| `enterprise-risk-manager` | Helen | Enterprise Risk Manager (GOV-02) | The risk register (R1–R18) and new risks; Early-warning indicators and contingency plans; Payment, platform and supplier concentration risk; Residual risk after mitigations |
+| `program-manager` | Ben | Program Manager (GOV-03) | Roadmap phases, milestones and critical path; Open Owner decisions and the decision log; Status reporting and re-planning; Coordinating the build across experts |
 
 ## Quick routing by question type
 

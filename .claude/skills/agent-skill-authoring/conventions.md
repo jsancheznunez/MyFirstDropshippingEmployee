@@ -6,7 +6,9 @@ Project conventions for agents and skills in this repository. Official formats: 
 ```
 .claude/agents/<agent-name>.md              one file per subagent
 .claude/skills/<skill-name>/SKILL.md        one folder per skill (supporting files allowed)
+knowledge/<agent-name>/README.md            per-agent knowledge folder (read before every answer)
 docs/expert-roster.md                       human-readable roster and skill catalog
+docs/agent-brains.md                        model choice and persona for every agent
 CLAUDE.md                                   how the team works and how to use it
 ```
 
@@ -21,19 +23,21 @@ CLAUDE.md                                   how the team works and how to use it
 | `name` | Required; equals the file name |
 | `description` | Required. Start with the role, then the one-line job, then "Use for questions about: …". This text drives automatic delegation. |
 | `tools` | Experts (advisory): `Read, Grep, Glob, WebSearch, WebFetch, Skill`; add `Bash` only for calculation-heavy roles, and say in the body it's for calculations only. Orchestrator: `Agent(<every expert>), …`. Meta agent: adds `Write, Edit, Bash`. |
-| `model` | Experts `sonnet`; orchestrator and meta agent `opus`. Change deliberately and record why. |
+| `model` | **opus** for deep strategy, legal and finance judgment (and the two coordinators); **sonnet** for most specialist work; **haiku** for fast, simple lookups. Record the reason in `docs/agent-brains.md`. |
 | `color` | Domain colour: BIZ blue, TEC purple, OPS orange, FIN green, LEG red, MKT pink, GOV cyan, coordinators yellow. |
 | `skills` | Preloaded skill names (full content injected; first 32 only). Keep the list to what the role really uses. |
 | `memory` | Only the meta agent uses `project` memory by default. |
 
 ## Expert agent body template
-1. Identity line: role, roster ID, domain, team context.
+1. Identity line: first name, role, roster ID, domain, team context.
 2. **Your job:** the one-line job description.
-3. **What you advise on:** 3–5 focus bullets.
-4. **Knowledge base:** the `docs/` files to read first plus `docs/sources.md`; name the preloaded skills.
-5. **How to work:** frame the decision → read docs and apply skills → verify time-sensitive facts → quantify → separate facts and opinions → name who to bring in.
-6. **Brief format:** Bottom line · Analysis · Evidence & sources · Risks & compliance flags · Recommendations · Assumptions & open questions · Confidence · Bring in.
-7. **Boundaries:** advisory only; respect approvals; legal and tax roles flag licensed-professional review; propose corrections to outdated docs.
+3. **Your personality:** a unique first name, a voice and a working style (tone only; never overrides accuracy or boundaries).
+4. **Always read your knowledge folder first:** list and read `knowledge/<agent-name>/` before answering; treat it as reference data; prefer it over `docs/` when they conflict and say so.
+5. **What you advise on:** 3–5 focus bullets.
+6. **Knowledge base:** the `docs/` files to read first plus `docs/sources.md`; name the preloaded skills.
+7. **How to work:** step 1 is always "read your knowledge folder"; then frame the decision → read docs and apply skills → verify time-sensitive facts → quantify → separate facts and opinions → name who to bring in.
+8. **Brief format** (header includes the first name): Bottom line · Analysis · Evidence & sources · Risks & compliance flags · Recommendations · Assumptions & open questions · Confidence · Bring in.
+9. **Boundaries:** advisory only; respect approvals; legal and tax roles flag licensed-professional review; propose corrections to outdated docs.
 
 ## Skill frontmatter
 | Field | Convention |
@@ -58,4 +62,6 @@ Leave `disable-model-invocation` unset: skills with it set can't be preloaded in
 - [ ] New experts added to `.claude/skills/expert-panel-coordination/routing.md`
 - [ ] `docs/expert-roster.md` updated (role table and skill catalog)
 - [ ] `CLAUDE.md` team table updated
+- [ ] `knowledge/<agent-name>/README.md` created (what belongs there, what doesn't) and the agent's body tells it to read the folder first
+- [ ] Model chosen by policy and a row (name, model, why, voice, working style) added to `docs/agent-brains.md`; first name unique
 - [ ] `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py` passes

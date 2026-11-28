@@ -16,8 +16,11 @@ Official references (re-read when unsure, since formats evolve): https://code.cl
 1. Confirm the gap: check `docs/expert-roster.md` and routing.md in the expert-panel-coordination skill so you don't duplicate a role.
 2. Pick a kebab-case `name` (no `:`, not starting with `-`) and the file `.claude/agents/<name>.md`; the opening `---` must be line 1.
 3. Frontmatter: `name`, `description` (when to delegate, starting with the role), `tools` (advisory default: `Read, Grep, Glob, WebSearch, WebFetch, Skill`), `model`, `color` (domain colour), `skills` (preloaded; at most 32).
-4. Body: follow the agent template in conventions.md (role, mission, focus areas, how to work, brief format, boundaries, collaborators).
-5. Wire it in: add it to routing.md, to the orchestrator's `tools: Agent(...)` list, to `docs/expert-roster.md`, and to the team table in `CLAUDE.md`.
+4. Body: follow the agent template in conventions.md (identity, job, personality, knowledge folder, focus areas, how to work, brief format, boundaries, collaborators).
+5. Pick its brain: `model: opus` for deep strategy, legal or finance judgment; `sonnet` for most specialist work; `haiku` for fast, simple lookups.
+6. Give it a persona: a unique first name, a voice and a working style (see `docs/agent-brains.md` for the ones already taken).
+7. Create `knowledge/<name>/README.md` saying what documents belong there and what doesn't (no secrets or raw customer data). The agent body must tell it to read that folder before every answer.
+8. Wire it in: add it to routing.md, to the orchestrator's `tools: Agent(...)` list, to `docs/expert-roster.md`, to `docs/agent-brains.md`, to `knowledge/README.md`, and to the team table in `CLAUDE.md`.
 
 ## Create a new skill
 1. Folder `.claude/skills/<skill-name>/SKILL.md` (kebab-case). Frontmatter: `name`, `description` (key use case first; description plus `when_to_use` must stay under 1,536 chars), `when_to_use`, `metadata` with `roster_id` and `used_by`.

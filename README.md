@@ -15,4 +15,4 @@ Start at **[docs/README.md](docs/README.md)**.
 
 ## Expert advisory team
 
-The repo includes 32 Claude Code project subagents (30 experts, an orchestrator and a meta agent) and 35 shared skills under `.claude/`. Ask `@expert-panel-orchestrator` any question to get one combined answer from the right experts. See **[CLAUDE.md](CLAUDE.md)** for details.
+The repo includes 32 Claude Code project subagents (30 experts, an orchestrator and a meta agent) and 35 shared skills under `.claude/`. Ask `@expert-panel-orchestrator` any question to get one combined answer from the right experts. Each agent has its own knowledge folder in `knowledge/`, a persona and a model chosen for its role ([docs/agent-brains.md](docs/agent-brains.md)). See **[CLAUDE.md](CLAUDE.md)** for details.

@@ -106,6 +106,7 @@ Each of these needs several domains, so the orchestrator will convene a panel an
 - **Say what decision you need:** "should we…", "which of…", "what's the plan for…".
 - **Mention constraints:** budget, timeline, your state, platforms you already use.
 - **Ask follow-ups in the same conversation:** for example *"Ask the pricing strategist and the attorney to resolve their disagreement about the compare-at price."*
+- **Give experts your own documents:** put contracts, price lists, reports or decisions in the matching `knowledge/<agent-name>/` folder. The agent reads it before every answer.
 - **Missing an expert?** Ask the meta agent: `@agent-skill-architect Add an Amazon marketplace expert to the team.`
 
 The team is advisory: it recommends, and you decide. Legal, tax and safety answers are not a substitute for a licensed professional.

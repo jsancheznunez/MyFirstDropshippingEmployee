@@ -34,6 +34,7 @@ KNOWN_SKILL_FIELDS = {
     "background", "hooks", "paths", "shell", "metadata", "license", "compatibility",
 }
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+ALLOWED_MODELS = {"opus", "sonnet", "haiku", "fable", "inherit"}
 
 
 def find_root():
@@ -150,7 +151,18 @@ def main():
         tools = as_list(data.get("tools"))
         if name not in COORDINATORS and any(t in ("Write", "Edit", "NotebookEdit") for t in tools):
             warnings.append(f"{rel}: expert agent has file-writing tools; experts are meant to be advisory")
-        agents[name] = {"rel": rel, "skills": set(agent_skills), "tools": tools}
+        model = str(data.get("model", ""))
+        if model not in ALLOWED_MODELS and not model.startswith("claude-"):
+            errors.append(f"{rel}: model '{model}' should be one of {sorted(ALLOWED_MODELS)} (see docs/agent-brains.md)")
+        if f"knowledge/{name}/" not in body:
+            errors.append(f"{rel}: body must tell the agent to read its knowledge folder knowledge/{name}/")
+        if not os.path.isfile(os.path.join(root, "knowledge", name, "README.md")):
+            errors.append(f"{rel}: missing knowledge/{name}/README.md")
+        persona = re.search(r"\*\*Name:\*\*\s*([^.\n]+)\.", body)
+        if "## Your personality" not in body or not persona:
+            errors.append(f"{rel}: missing a '## Your personality' section with a **Name:** line")
+        agents[name] = {"rel": rel, "skills": set(agent_skills), "tools": tools, "model": model,
+                        "first": persona.group(1).strip() if persona else None}
 
     # ---- cross-checks ----
     for s, info in skills.items():
@@ -191,6 +203,29 @@ def main():
                 errors.append(f"routing.md: expert '{e}' is not in the routing table")
     else:
         errors.append("missing .claude/skills/expert-panel-coordination/routing.md")
+
+    firsts = [a["first"] for a in agents.values() if a["first"]]
+    for dup in sorted({f for f in firsts if firsts.count(f) > 1}):
+        errors.append(f"personas: first name '{dup}' is used by more than one agent")
+
+    brains = os.path.join(root, "docs", "agent-brains.md")
+    if os.path.isfile(brains):
+        rows = {}
+        for line in open(brains, encoding="utf-8"):
+            m = re.match(r"\|[^|]*\|\s*`([^`]+)`\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*([\w.-]+)\s*\|", line)
+            if m:
+                rows[m.group(1)] = (m.group(2).strip(), m.group(3).strip())
+        for a, info in sorted(agents.items()):
+            if a not in rows:
+                errors.append(f"docs/agent-brains.md: no table row for agent '{a}'")
+                continue
+            first, model = rows[a]
+            if model != info["model"]:
+                errors.append(f"docs/agent-brains.md: '{a}' listed as {model} but its file says {info['model']}")
+            if info["first"] and first != info["first"]:
+                errors.append(f"docs/agent-brains.md: '{a}' listed as {first} but its file says {info['first']}")
+    else:
+        errors.append("missing docs/agent-brains.md")
 
     for doc in ("docs/expert-roster.md", "CLAUDE.md"):
         p = os.path.join(root, doc)

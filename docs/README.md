@@ -51,6 +51,8 @@ _Research compiled November 2026. Not legal, tax or financial advice — see dis
 ### Advisory experts
 - [Expert Roster](expert-roster.md): 30 expert advisor roles (business, technical, operations, finance, legal, marketing, governance) plus 2 coordinating agents, with one-line job descriptions and a catalog of 35 shared skills showing which agents use each one.
 - The roster is built as Claude Code project subagents in `.claude/agents/` and skills in `.claude/skills/`. See [CLAUDE.md](../CLAUDE.md) for how to ask the expert panel.
+- [Agent Brains & Personalities](agent-brains.md): which model each agent runs on and why, plus each agent's name, voice and working style.
+- Each agent reads its own knowledge folder, `knowledge/<agent-name>/`, before answering; see [knowledge/README.md](../knowledge/README.md).
 - [How to Talk to Your Experts](how-to-talk-to-your-experts.md): how to ask one expert or the whole team, with example prompts that bring several experts together.
 
 ### References
