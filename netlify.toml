@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Netlify builds the "Talk to your experts" web app in web/.
+# The build reads the agents (.claude/), their knowledge folders (knowledge/) and docs/ from this repository.
+# Set ANTHROPIC_API_KEY (and optionally APP_PASSWORD) in the Netlify UI with the Functions scope; see web/README.md.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

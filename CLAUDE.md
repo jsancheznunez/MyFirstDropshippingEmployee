@@ -6,6 +6,7 @@ This repository holds the research and the AI advisory team for an automated Sho
 - `.claude/agents/`: the expert team as Claude Code project subagents.
 - `.claude/skills/`: the skills those agents share, as Claude Code project skills.
 - `knowledge/<agent-name>/`: each agent's own knowledge folder, read before every answer. Each folder's README says what documents belong there.
+- `web/`: a React web app for chatting with the team in a browser (Claude API calls run in Netlify Functions). `netlify.toml` at the root builds it. See `web/README.md`. Its build reads `.claude/agents/`, `.claude/skills/`, `knowledge/` and `docs/`, so changes to agents, skills or knowledge folders reach the web app on the next deploy.
 
 ## The expert team
 
